@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Permissions for Networking and Real-Time GPS Tracking -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.BusLoc8"
+        android:usesCleartextTraffic="true">
+
+        <!-- Google Maps API Key -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyCRYpOe-5CXHTc4w25mrnXWPvOrPI1X3qE" />
+
+        <meta-data
+            android:name="preloaded_fonts"
+            android:resource="@array/preloaded_fonts" />
+
+        <!-- Launcher / Splash Screen -->
+        <activity
+            android:name=".SplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Role Selector Activity -->
+        <activity
+            android:name=".login.UserTypeActivity"
+            android:exported="false" />
+
+        <!-- Authentication Activities -->
+        <activity
+            android:name=".login.Login"
+            android:exported="false" />
+        <activity
+            android:name=".login.SignUp"
+            android:exported="false" />
+        <activity
+            android:name=".login.BusDriverLogIn"
+            android:exported="false" />
+        <activity
+            android:name=".login.AdministratorLogin"
+            android:exported="false" />
+
+        <!-- Main Dashboards -->
+        <activity
+            android:name=".activities.ActivityForFragments"
+            android:exported="false" />
+        <activity
+            android:name=".DriverMainPage"
+            android:exported="false" />
+        <activity
+            android:name=".ActivityForAdministrator"
+            android:exported="false" />
+
+        <!-- Live Google Maps Tracking -->
+        <activity
+            android:name=".GoogleMaps"
+            android:exported="false" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
+
+        <!-- Background Driver GPS Broadcast Service -->
+        <service
+            android:name=".service.BusLocationService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="location" />
+
+    </application>
+
+</manifest>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_buses"
+        android:icon="@drawable/baseline_home_24"
+        android:title="Buses" />
+
+    <item
+        android:id="@+id/nav_trips"
+        android:icon="@drawable/baseline_route_24"
+        android:title="Live" />
+
+    <item
+        android:id="@+id/nav_students"
+        android:icon="@drawable/baseline_perm_contact_calendar_24"
+        android:title="Students" />
+
+    <item
+        android:id="@+id/nav_drivers"
+        android:icon="@drawable/baseline_360_24"
+        android:title="Drivers" />
+
+    <item
+        android:id="@+id/nav_profile"
+        android:icon="@drawable/baseline_person_24"
+        android:title="Profile" />
+</menu>
