@@ -40,6 +40,7 @@ public class UserController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+
     @PostMapping
     public ResponseEntity<?> createUser(@RequestBody UserDto dto) {
         if (dto.getEmail() == null || dto.getEmail().trim().isEmpty()
