@@ -1,0 +1,31 @@
+pipeline{
+    agent any
+
+    stages{
+        stage('Build Jar File'){
+            steps{
+                echo "building Jar File"
+                sh "mvn clean package"
+                echo "jar file build Success"
+            }
+        }
+
+        stage('build Docker image'){
+            steps{
+                echo "building Docker image"
+                sh "docker build -t my-app ."
+                echo "docker image created"
+            }
+        }
+    }
+
+    post{
+        success{
+            echo "Execution Success"
+        }
+
+        failure{
+            echo "Execution Failure"
+        }
+    }
+}
