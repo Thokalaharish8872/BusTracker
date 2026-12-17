@@ -1,0 +1,43 @@
+pipeline{
+    agent any
+
+    stages{
+        stage('Build Jar File'){
+            steps{
+                dir('backend'){
+                    echo "building Jar File"
+                    sh "mvn clean package"
+                    echo "jar file build Success"
+                }
+            }
+        }
+
+        stage('build Docker image'){
+            steps{
+                dir('backend'){
+                    echo "building Docker image"
+                    sh "docker build -t bus-tracker-backend ."
+                    echo "docker image created"
+                }
+            }
+        }
+
+        stage('Deploy Application') {
+            steps {
+                echo 'Deploying application using Docker Compose'
+                sh 'docker compose up -d'
+                echo 'Application deployed successfully'
+            }
+        }
+    }
+
+    post{
+        success{
+            echo "Execution Success"
+        }
+
+        failure{
+            echo "Execution Failure"
+        }
+    }
+}
