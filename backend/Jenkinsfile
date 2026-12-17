@@ -4,9 +4,11 @@ pipeline{
     stages{
         stage('Build Jar File'){
             steps{
-                echo "building Jar File"
-                sh "mvn clean package"
-                echo "jar file build Success"
+                dir('backend'){
+                    echo "building Jar File"
+                    sh "mvn clean package"
+                    echo "jar file build Success"
+                }
             }
         }
 
