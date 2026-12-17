@@ -14,9 +14,11 @@ pipeline{
 
         stage('build Docker image'){
             steps{
-                echo "building Docker image"
-                sh "docker build -t my-app ."
-                echo "docker image created"
+                dir('backend'){
+                    echo "building Docker image"
+                    sh "docker build -t my-app ."
+                    echo "docker image created"
+                }
             }
         }
     }
