@@ -1,0 +1,7 @@
+services:
+
+  bus-tracker-backend:
+    image: bus-tracker-backend
+    container_name: bus-tracker-backend-container
+    ports:
+      - "8082:8080"

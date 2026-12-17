@@ -16,7 +16,7 @@ pipeline{
             steps{
                 dir('backend'){
                     echo "building Docker image"
-                    sh "docker build -t my-app ."
+                    sh "docker build -t bus-tracker-backend ."
                     echo "docker image created"
                 }
             }
