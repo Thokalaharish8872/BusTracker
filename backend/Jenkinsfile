@@ -21,6 +21,18 @@ pipeline{
                 }
             }
         }
+
+        stage('Deploy Application') {
+            steps {
+                dir('backend') {
+                    echo 'Deploying application using Docker Compose'
+
+                    sh 'docker compose up -d'
+
+                    echo 'Application deployed successfully'
+                }
+            }
+        }
     }
 
     post{
